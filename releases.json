@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "beta": {
+    "windows": {
+      "version": "1.6.3",
+      "notes": "ورق مصحف عاجي وزخرفة خضراء وقراءة ليلية مستقلة.",
+      "url": "https://sakinah-windows-beta.hospitablelime4.chatgpt.site/download/windows"
+    },
+    "android": {
+      "version": "1.6.0",
+      "notes": "نسخة Flutter التجريبية لأجهزة ARM64 فقط.",
+      "url": "https://sakinah-beta-android.hospitablelime4.chatgpt.site/"
+    },
+    "ios": null,
+    "macos": null
+  },
+  "stable": {
+    "windows": {
+      "version": "1.5.4",
+      "notes": "حفظ التذكيرات وعرض الإقامة في الرئيسية.",
+      "url": "https://sakinah.hospitablelime4.chatgpt.site/download/windows"
+    },
+    "android": {
+      "version": "1.5.0",
+      "notes": "النسخة المستقرة لأندرويد.",
+      "url": "https://athkari-android-download-6a0a56.hospitablelime4.chatgpt.site/"
+    },
+    "ios": null,
+    "macos": null
+  }
+}

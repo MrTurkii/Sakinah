@@ -2,8 +2,8 @@
   "schema": 1,
   "beta": {
     "windows": {
-      "version": "1.6.3",
-      "notes": "ورق مصحف عاجي وزخرفة خضراء وقراءة ليلية مستقلة.",
+      "version": "1.6.4",
+      "notes": "فحص تحديثات ويندوز تلقائيًا ويدويًا. وردت بلاغات عن تعذّر وصول تنبيهات الصلاة.",
       "url": "https://sakinah-windows-beta.hospitablelime4.chatgpt.site/download/windows"
     },
     "android": {

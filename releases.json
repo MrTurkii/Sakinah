@@ -2,8 +2,8 @@
   "schema": 1,
   "beta": {
     "windows": {
-      "version": "1.6.4",
-      "notes": "فحص تحديثات ويندوز تلقائيًا ويدويًا. وردت بلاغات عن تعذّر وصول تنبيهات الصلاة.",
+      "version": "1.6.5",
+      "notes": "إصلاح جدولة تنبيهات الصلاة على ويندوز وتجديدها عند تعذر الصوت، وتحسين رسائل حالة الإشعارات.",
       "url": "https://sakinah-windows-beta.hospitablelime4.chatgpt.site/download/windows"
     },
     "android": {

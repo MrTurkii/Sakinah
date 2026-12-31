@@ -1,0 +1,64 @@
+name: Publish verified Windows 1.7.1
+on:
+  push:
+    branches: [publish/windows-171]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'MrTurkii/Sakinah' && github.actor == github.repository_owner
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          path: inputs
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 23d794096df933222fd88b60bbb7b77b9d1a7745
+          path: source
+      - name: Verify installer and restore the original Windows assets
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $exe=Join-Path $pwd 'Sakinah-Windows-1.7.1-x64.exe'
+          curl.exe -fsS --retry 3 'https://sakinah-windows-beta.hospitablelime4.chatgpt.site/Sakinah-Windows-1.7.1-x64.exe' -o $exe
+          if($LASTEXITCODE -or (Get-FileHash $exe).Hash -ne '7bbef23b3937abb2eae4c8bc7632384dd5723849cb1394e71f087e36d1e672cf'){throw 'Windows package mismatch'}
+          if((Get-FileHash inputs/code.zip).Hash -ne 'F5D7402F518B7756958700A9C9FB481EC11D8A8AA2F168A6E1A8AE72748CDD25'){throw 'Source mismatch'}
+          '7bbef23b3937abb2eae4c8bc7632384dd5723849cb1394e71f087e36d1e672cf  Sakinah-Windows-1.7.1-x64.exe' | Set-Content "$exe.sha256" -Encoding ascii
+          $target=Join-Path $env:RUNNER_TEMP 'Sakinah171'
+          $p=Start-Process $exe -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=`"$target`"" -Wait -PassThru
+          if($p.ExitCode){throw 'Installation failed'}
+          Expand-Archive inputs/code.zip source -Force
+          foreach($line in (Get-Content inputs/assets.sha256)){
+            $hash,$rel=$line -split '  ',2
+            if($rel -notmatch '^(assets/|windows/native/audio/)' -or $rel.Contains('..')){throw 'Invalid path'}
+            $item=if($rel.StartsWith('assets/')){"$target/data/flutter_assets/$rel"}else{"$target/audio/$(Split-Path $rel -Leaf)"}
+            if((Get-FileHash -LiteralPath $item).Hash -ne $hash){throw "Mismatch $rel"}
+            New-Item -ItemType Directory -Force (Split-Path "source/$rel")|Out-Null
+            Copy-Item -LiteralPath $item -Destination "source/$rel"
+          }
+          New-Item -ItemType Directory source/docs|Out-Null
+          Copy-Item inputs/home.jpg,inputs/widget.png source/docs
+          Copy-Item inputs/README.md source/README.md -Force
+          if((Get-ChildItem source/docs -File).Count -ne 2){throw 'Screenshot count'}
+          if((Get-Content source/pubspec.yaml -Raw) -notmatch '1\.7\.1\+16'){throw 'Version mismatch'}
+      - name: Publish source branch and Windows pre-release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          Set-Location source
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config core.autocrlf false
+          git add -f -- README.md docs lib assets windows test tool pubspec.yaml pubspec.lock
+          if($LASTEXITCODE){throw 'Stage failed'}
+          git commit -m 'Publish Sakinah for Windows 1.7.1 source and bilingual guide'
+          if($LASTEXITCODE){throw 'Commit failed'}
+          git push origin HEAD:refs/heads/windows-source-171
+          if($LASTEXITCODE){throw 'Branch failed'}
+          $sha=git rev-parse HEAD
+          gh release create windows-v1.7.1 ../Sakinah-Windows-1.7.1-x64.exe ../Sakinah-Windows-1.7.1-x64.exe.sha256 --target $sha --prerelease --title 'سَكِينة | Sakinah for Windows 1.7.1' --notes-file ../inputs/notes.md
+          if($LASTEXITCODE){throw 'Release failed'}

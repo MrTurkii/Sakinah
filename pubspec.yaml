@@ -1,0 +1,58 @@
+name: sakinah
+description: سَكِينة
+publish_to: none
+version: 1.7.1+16
+environment:
+  sdk: ^3.12.0
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  adhan_dart: 2.0.2
+  timezone: ^0.11.0
+  intl: ^0.20.2
+  flutter_local_notifications: ^23.2.0
+  home_widget: ^0.11.0
+  path_provider: ^2.1.5
+  package_info_plus: 10.2.2
+  # Last Android implementation using the platform channel, without a separate JNI toolchain.
+  path_provider_android: 2.2.22
+  audioplayers: ^6.8.1
+  share_plus: ^13.3.1
+  url_launcher: ^6.3.3
+  geolocator: ^14.2.0
+  flutter_timezone: ^5.1.1
+  flutter_compass: ^0.8.1
+  record: ^7.2.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/NOTICE.txt
+    - assets/photos.txt
+    - assets/images/
+    - assets/data/
+    - assets/data/quran/
+    - assets/audio/
+  fonts:
+    - family: Amiri
+      fonts:
+        - asset: assets/fonts/script.ttf
+    - family: Kufi
+      fonts:
+        - asset: assets/fonts/kufi.ttf
+    - family: Readex
+      fonts:
+        - asset: assets/fonts/ui.ttf
+    - family: Ruqaa
+      fonts:
+        - asset: assets/fonts/brand.ttf
+    - family: Thuluth
+      fonts:
+        - asset: assets/fonts/thuluth.ttf
+    - family: Latin
+      fonts:
+        - asset: assets/fonts/latin.ttf

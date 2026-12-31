@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AssemblyName>Verify</AssemblyName>
+    <NoWarn>CA1416</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../windows/native/Adhan/**/*.cs;../../windows/native/WidgetClock.cs;../../windows/native/PrayerPlan.cs;../../windows/native/Schedule.cs;../../windows/native/Ledger.cs;../../windows/native/Recording.cs"/>
+    <Compile Condition="'$(State)'!='true'" Include="WindowsPlanTest.cs;../../windows/native/Registration.cs;../../windows/native/Jobs.cs;../../windows/native/Inspection.cs"/>
+    <Compile Condition="'$(State)'=='true'" Include="WindowsStateTest.cs;../../windows/native/LocalAlarms.cs;../../windows/native/Notifications.cs"/>
+  </ItemGroup>
+</Project>

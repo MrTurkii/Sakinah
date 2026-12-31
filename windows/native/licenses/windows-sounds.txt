@@ -1,0 +1,28 @@
+Sakinah 1.4 • Windows notification audio
+
+Source catalogue, version 62d388b94f3fb25b9da4c255a7ee01b1b89e271f
+https://github.com/mahmoud0saad/fajr-sounds/blob/62d388b94f3fb25b9da4c255a7ee01b1b89e271f/README.md
+
+regular.wav
+Sabah Fakhri. The catalogue credits Wikimedia Commons and marks this recording as public domain.
+https://github.com/mahmoud0saad/fajr-sounds/blob/62d388b94f3fb25b9da4c255a7ee01b1b89e271f/athan/a1.ogg
+Source Git blob c3502e5156204b47ac3f9579a0c0aa587466fdcb
+SHA-256 1676b2715a3960a4644492feb6a5ca0d3b3346ada32256828c2035e8d3306e6a
+
+fajr.wav
+Madinah Fajr. Source marked CC0 by the uploader according to the catalogue.
+https://archive.org/details/AdzanMisyariRasyid
+https://creativecommons.org/publicdomain/zero/1.0/
+https://github.com/mahmoud0saad/fajr-sounds/blob/62d388b94f3fb25b9da4c255a7ee01b1b89e271f/athan/a6.ogg
+Source Git blob a16a9584c9ed609d8bddf316498b3c7ebd97e74d
+SHA-256 f415e61d3ba8d121c91a211049f3c15cafac743919b2fd292b87fec24676549b
+
+Processing for both recordings
+Removed leading silence and Vorbis metadata, normalized loudness, converted to 22,050 Hz mono 16-bit PCM WAV for offline playback. License descriptions reflect the source declarations.
+
+The optional spoken phrase "حان وقت الصلاة" is generated locally by the user's Windows Arabic speech voice or read from their personal WAV recording. The two calls to prayer above are recordings. No voice files from Windows or a user's profile are distributed.
+
+Windows prayer calculation
+Adhan C# by davidpet86, based on Batoul Apps. The MIT terms are in adhan-csharp.txt.
+https://github.com/davidpet86/Adhan-csharp/tree/b046a772edd044cf596a353ff7fd43f446d4a998
+Modified calculation parameters and rounding to match the app's Adhan JS configuration.
